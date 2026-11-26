@@ -1,0 +1,43 @@
+ACUMULADOS DIARIOS DE PRECIPITACIÓN
+
+1. Descomprime el ZIP. Abre una terminal en la carpeta precipitacion_diaria.
+2. Con Python 3.10 o posterior, instala las dependencias y abre el programa:
+
+   python -m pip install -r requirements.txt
+   python -m streamlit run app.py --server.address 127.0.0.1
+
+   Si en tu equipo Python se invoca como py o python3, usa ese comando.
+   Streamlit abrirá la aplicación en el navegador. Ctrl+C cierra el programa.
+
+3. Carga un TXT, CSV, XLSX, XLS o XLSM. Para Excel elige la hoja.
+   Puedes indicar si la primera fila tiene encabezados y ajustar el
+   separador de un TXT o CSV si la detección automática falla.
+4. Elige la columna de fecha y hora, o las dos columnas separadas, y
+   selecciona la columna de precipitación. Las horas separadas pueden
+   venir como enteros de 0 a 23, como HH:MM o como fracción de un día.
+   Usa “Formatos y mínimo de datos” para ajustar el orden de las fechas,
+   el formato exacto, el separador decimal o el mínimo de horas válidas.
+5. Si corresponde, activa el filtro por flag. Elige su columna y marca
+   los valores permitidos. Puedes seleccionar también las celdas vacías.
+6. Calcula y descarga el resultado en CSV o Excel. Excel agrega una
+   hoja de Cobertura. La interfaz también muestra ese diagnóstico.
+
+REGLAS DEL CÁLCULO
+
+• El día D suma de D 08:00 a D+1 07:00, inclusive. Por ejemplo,
+  las 07:00 del 2 de enero se suman al 1 de enero.
+• El mínimo predeterminado es 24 horas válidas. Si cambias el mínimo
+  a 20 y el día tiene 21 horas válidas, se suman esas 21.
+• Si el mínimo no se alcanza, el acumulado queda vacío y la cantidad
+  refleja cuántas horas válidas se encontraron. Se conserva el cero
+  cuando se observó precipitación cero. Los días sin registros entre
+  los extremos de la serie aparecen con cantidad cero.
+• Se descartan precipitaciones vacías, no numéricas, no finitas o
+  negativas. Si tu archivo usa códigos positivos de ausencia, déjalos
+  vacíos antes de cargarlo o exclúyelos mediante el flag asociado.
+• Usa horas locales exactas y una sola estación por archivo u hoja.
+  Si hay horas duplicadas, el programa muestra ejemplos y solicita
+  corregirlas antes de calcular. Los formatos con zona horaria o
+  desplazamiento UTC se deben convertir a hora local antes de cargar.
+• Usa incrementos de precipitación de cada hora. Si el equipo reporta
+  un contador creciente, conviértelo a incrementos antes de cargarlo.
